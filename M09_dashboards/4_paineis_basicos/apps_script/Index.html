@@ -1,0 +1,44 @@
+<!-- Painel em Apps Script: página do CLIENTE (roda no navegador de quem acessa) -->
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+  <h1>Diamantes</h1>
+
+  <select id="cut" onchange="update()">
+    <option>Ideal</option>
+    <option>Premium</option>
+    <option>Very Good</option>
+    <option>Good</option>
+    <option>Fair</option>
+  </select>
+
+  <h3 id="numbers"></h3>
+  <div id="histogram"></div>
+
+  <script>
+    // Pede ao servidor os preços do corte escolhido. Quando a resposta
+    // chegar, a função show é chamada com o resultado.
+    function update() {
+      const cut = document.getElementById("cut").value;
+      google.script.run.withSuccessHandler(show).getPrices(cut);
+    }
+
+    function show(prices) {
+      let total = 0;
+      for (const price of prices) {
+        total = total + price;
+      }
+      const meanPrice = Math.round(total / prices.length);
+
+      document.getElementById("numbers").textContent =
+        prices.length + " diamantes, preço médio de US$ " + meanPrice;
+      Plotly.newPlot("histogram", [{ x: prices, type: "histogram" }]);
+    }
+
+    update();  // desenha o painel quando a página abre
+  </script>
+</body>
+</html>

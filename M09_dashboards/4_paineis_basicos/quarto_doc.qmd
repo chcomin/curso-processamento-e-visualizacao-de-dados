@@ -1,0 +1,36 @@
+---
+title: "Diamantes"
+format:
+  dashboard:
+    embed-resources: true
+jupyter: pvd
+---
+
+```{python}
+# Este código roda uma única vez, no momento do quarto render.
+# O resultado é uma página HTML estática.
+import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv("diamonds.csv")
+```
+
+## Row
+
+```{python}
+#| content: valuebox
+#| title: "Quantidade de diamantes"
+len(df)
+```
+
+```{python}
+#| content: valuebox
+#| title: "Preço médio (US$)"
+round(df["price"].mean())
+```
+
+## Row
+
+```{python}
+px.histogram(df, x="price")
+```
